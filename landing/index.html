@@ -77,6 +77,33 @@
   details p{margin-top:10px;color:var(--muted)}
   footer{padding:40px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
   footer a{color:var(--muted);margin-left:16px}
+  /* carousel */
+  .car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .car::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:180px minmax(0,1fr);gap:22px;align-items:center}
+  .ph.sm{width:180px}
+  @media(max-width:520px){.slide{grid-template-columns:120px minmax(0,1fr)}.ph.sm{width:120px}}
+  .nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:16px;color:var(--muted)}
+  .nb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;cursor:pointer}
+  .nb:focus-visible{outline:2px solid var(--accent)}
+  /* chat */
+  .chead{font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .js #chat .msg{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+  .js #chat .msg.on{opacity:1;transform:none}
+  .js #chat .msg.gone{display:none}
+  .typing span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+  .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,100%{opacity:.3}50%{opacity:1}}
+  /* compare slider */
+  .cmp{position:relative;border-radius:var(--radius);overflow:hidden}
+  .cmp{max-width:300px;margin:0 auto}
+  .cmp .lay{position:absolute;inset:0;border-radius:0;align-items:flex-end;justify-content:flex-end;padding:16px}
+  .cmp .after{justify-content:flex-start}
+  .cmp .after{clip-path:inset(0 0 0 var(--p,50%));background:repeating-linear-gradient(-45deg,#1c2414,#1c2414 12px,#212b18 12px,#212b18 24px)}
+  .cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:var(--accent);transform:translateX(-50%);pointer-events:none}
+  .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  @media(prefers-reduced-motion:reduce){.js #chat .msg{transition:none}.typing span{animation:none}}
   .sticky{white-space:nowrap;font-size:18px;padding:16px 30px;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.5)}
   @media(min-width:800px){.sticky{display:none}}
 </style>
@@ -107,12 +134,13 @@
 <section>
   <div class="wrap">
     <h2>עריכה כבר לא<br>סיבה לא לצלם</h2>
-    <div class="grid g2">
-      <div class="card feat"><div class="n">01</div><h3>חותך את כל המיותר</h3><p class="muted">השהיות, חזרות, טייקים כפולים ו"אממ". נשאר רק מה שצריך.</p></div>
-      <div class="card feat"><div class="n">02</div><h3>מוסיף ויז'ואלים לפי התוכן</h3><p class="muted">תמונות, אנימציות וקטעי וידאו שמתאימים בדיוק למה שאתם אומרים.</p></div>
-      <div class="card feat"><div class="n">03</div><h3>כתוביות בעברית, מוזיקה וסאונד</h3><p class="muted">כתוביות מימין לשמאל שנראות טוב, ומוזיקה שמתאימה לאווירה של הסרטון.</p></div>
-      <div class="card feat"><div class="n">04</div><h3>אפקטים שעושים אתכם מזוהים</h3><p class="muted">סגנון קבוע שגורם לאנשים לזהות אתכם בפיד עוד לפני שהם רואים את השם.</p></div>
+    <div class="car" id="car">
+      <div class="slide card feat"><div class="ph vert sm">[וידאו: חיתוך]</div><div><div class="n">1/4</div><h3>חותך את כל המיותר</h3><p class="muted">השהיות, חזרות, טייקים כפולים ו"אממ". נשאר רק מה שצריך.</p></div></div>
+      <div class="slide card feat"><div class="ph vert sm">[וידאו: ויז'ואלים]</div><div><div class="n">2/4</div><h3>מוסיף ויז'ואלים לפי התוכן</h3><p class="muted">תמונות, אנימציות וקטעי וידאו שמתאימים בדיוק למה שאתם אומרים.</p></div></div>
+      <div class="slide card feat"><div class="ph vert sm">[וידאו: כתוביות]</div><div><div class="n">3/4</div><h3>כתוביות בעברית, מוזיקה וסאונד</h3><p class="muted">כתוביות מימין לשמאל שנראות טוב, ומוזיקה שמתאימה לאווירה של הסרטון.</p></div></div>
+      <div class="slide card feat"><div class="ph vert sm">[וידאו: אפקטים]</div><div><div class="n">4/4</div><h3>אפקטים שעושים אתכם מזוהים</h3><p class="muted">סגנון קבוע שגורם לאנשים לזהות אתכם בפיד עוד לפני שהם רואים את השם.</p></div></div>
     </div>
+    <div class="nav"><button class="nb" id="cprev" aria-label="הקודם">→</button><span id="ccount">1/4</span><button class="nb" id="cnext" aria-label="הבא">←</button></div>
   </div>
 </section>
 
@@ -120,10 +148,13 @@
 <section>
   <div class="wrap" style="text-align:center">
     <h2>מדברים איתו<br>כמו עם עורך אמיתי</h2>
-    <div class="chat card" style="text-align:right">
+    <div class="chat card" id="chat" style="text-align:right">
+      <div class="chead">עורך AI <span class="dot"></span></div>
       <div class="msg bot">תעלו סרטון ותגידו לי מה לעשות</div>
-      <div class="msg me"><div class="file">📎 סרטון_1.mov</div>תערוך לי ריל, קצר וקצבי</div>
-      <div class="msg bot">חתכתי 2 דקות מיותרות, הוספתי כתוביות ומוזיקה. מוכן לפרסום ✅</div>
+      <div class="msg me"><div class="file">📎 סרטון_1.mov</div>יו, תערוך לי ריל קצר וקצבי</div>
+      <div class="msg bot typing"><span></span><span></span><span></span></div>
+      <div class="msg bot">חתכתי 2 דקות מיותרות, הוספתי כתוביות, מוזיקה ו-3 אפקטים.</div>
+      <div class="msg bot"><div class="ph vert" style="width:150px;margin-bottom:8px">[ריל מוכן]</div>מוכן לפרסום ✅</div>
     </div>
     <p class="muted" style="margin-top:20px">וכל זה בלי פרימייר, בלי קאפקאט, בלי לשבת שעות.</p>
   </div>
@@ -133,6 +164,11 @@
 <section>
   <div class="wrap">
     <h2>תראו מה<br>הוא יודע לעשות</h2>
+    <div class="grid g3" style="margin-bottom:16px">
+      <div class="fx"><div class="cmp vert"><div class="ph lay">[איך צולם]</div><div class="ph lay after" style="color:var(--accent)">[מה יצא]</div><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="השוואה"></div><h4>החלפת רקע</h4><p class="muted">צולם בסלון, נראה כמו אולפן. גררו את הפס.</p></div>
+      <div class="fx"><div class="cmp vert"><div class="ph lay">[איך צולם]</div><div class="ph lay after" style="color:var(--accent)">[מה יצא]</div><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="השוואה"></div><h4>החלפת לוקיישן</h4><p class="muted">צולם בבית, נראה כמו ברחוב. גררו את הפס.</p></div>
+      <div class="fx"><div class="cmp vert"><div class="ph lay">[איך צולם]</div><div class="ph lay after" style="color:var(--accent)">[מה יצא]</div><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="השוואה"></div><h4>[אפקט שלכם]</h4><p class="muted">[תיאור קצר]. גררו את הפס.</p></div>
+    </div>
     <div class="grid g3">
       <div class="fx"><div class="ph vert">[אפקט 1]</div><h4>[שם האפקט]</h4><p class="muted">[תיאור קצר]</p></div>
       <div class="fx"><div class="ph vert">[אפקט 2]</div><h4>[שם האפקט]</h4><p class="muted">[תיאור קצר]</p></div>
@@ -237,5 +273,41 @@
 </footer>
 
 <a class="btn sticky" href="#offer">אני רוצה את העורך</a>
+<script>
+{
+  const root=document.documentElement;root.classList.add('js');
+  // carousel
+  const car=document.getElementById('car'),sl=[...car.children],cnt=document.getElementById('ccount');
+  let cur=0;
+  const go=i=>{cur=(i+sl.length)%sl.length;sl[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});};
+  document.getElementById('cnext').addEventListener('click',()=>go(cur+1));
+  document.getElementById('cprev').addEventListener('click',()=>go(cur-1));
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cur=sl.indexOf(e.target);cnt.textContent=(cur+1)+'/'+sl.length;}},{root:car,threshold:.6});
+  sl.forEach(s=>io.observe(s));
+  car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1);});
+  car.tabIndex=0;
+  // chat
+  const chat=document.getElementById('chat'),ms=[...chat.querySelectorAll('.msg')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play=()=>{
+    ms.forEach(m=>m.classList.remove('on','gone'));
+    let t=0;
+    ms.forEach((m,i)=>{
+      const isTyping=m.classList.contains('typing');
+      setTimeout(()=>m.classList.add('on'),t);
+      t+=isTyping?1400:900;
+      if(isTyping)setTimeout(()=>m.classList.add('gone'),t);
+    });
+  };
+  if(reduce){ms.forEach(m=>m.classList.add('on'));chat.querySelector('.typing').classList.add('gone');}
+  else{const co=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();co.disconnect();}},{threshold:.4});co.observe(chat);}
+  // compare sliders
+  for(const c of document.querySelectorAll('.cmp')){
+    const r=c.querySelector('input');r.dir='ltr';
+    const set=()=>c.style.setProperty('--p',r.value+'%');
+    r.addEventListener('input',set);set();
+  }
+}
+</script>
 </body>
 </html>
