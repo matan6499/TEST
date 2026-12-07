@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>העורך האישי שלך מבוסס AI | מאסטר קלאס מוקלט</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0f; --card:#15151c; --line:#26262f; --text:#f4f4f6; --muted:#9a9aa8;
+    --accent:#c6ff3d; --accent-ink:#0b0b0f; --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Heebo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  h1{font-size:clamp(40px,8vw,84px);font-weight:900;line-height:1;letter-spacing:-1px}
+  h2{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.05;margin-bottom:28px}
+  .muted{color:var(--muted)}
+  .accent{color:var(--accent)}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:20px;
+       padding:20px 34px;border-radius:999px;text-decoration:none;transition:transform .15s}
+  .btn:hover{transform:scale(1.03)}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .ph{background:repeating-linear-gradient(45deg,#1a1a22,#1a1a22 12px,#1e1e27 12px,#1e1e27 24px);
+      border:1px dashed #3a3a46;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+      color:var(--muted);font-size:14px;text-align:center;padding:12px}
+  .vert{aspect-ratio:9/16}
+  /* hero */
+  .hero{padding-top:40px;text-align:center}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+  .logo{font-weight:900;font-size:20px;letter-spacing:1px}
+  .hero p.sub{font-size:clamp(18px,2.6vw,24px);max-width:620px;margin:22px auto 34px}
+  .ba{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:560px;margin:48px auto 0}
+  .ba .arrow{font-weight:900;font-size:15px;text-align:center}
+  .ba .arrow b{display:block;font-size:22px;color:var(--accent)}
+  .stat{margin-top:14px;font-size:15px}
+  /* features */
+  .feat .n{font-size:14px;color:var(--accent);font-weight:700;margin-bottom:10px}
+  .feat h3{font-size:22px;font-weight:700;margin-bottom:6px}
+  /* chat */
+  .chat{max-width:440px;margin:0 auto}
+  .msg{padding:12px 16px;border-radius:18px;margin:8px 0;width:fit-content;max-width:85%}
+  .bot{background:#20202a}
+  .me{background:var(--accent);color:var(--accent-ink);margin-right:auto;font-weight:500}
+  .file{font-size:14px;opacity:.8}
+  /* effects */
+  .fx h4{font-size:18px;margin:12px 0 4px}
+  .fx p{font-size:15px}
+  /* steps */
+  .step b{display:block;color:var(--accent);font-size:14px;margin-bottom:8px}
+  /* reels */
+  .reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .reel{flex:0 0 200px;scroll-snap-align:start}
+  .reel .who{font-size:14px;margin-top:8px}
+  .quote{font-size:15px;margin-top:4px;color:var(--muted)}
+  /* offer */
+  .offer{border:2px solid var(--accent)}
+  .offer ul{list-style:none;margin:18px 0}
+  .offer li{padding:10px 0;border-bottom:1px solid var(--line)}
+  .offer li::before{content:"✓ ";color:var(--accent);font-weight:900}
+  .price{font-size:64px;font-weight:900;margin:18px 0}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .chip{background:#20202a;border-radius:14px;padding:12px 16px;font-weight:700}
+  .chip span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{font-size:20px;font-weight:700;cursor:pointer;list-style:none}
+  summary::after{content:"+";float:left;color:var(--accent)}
+  details[open] summary::after{content:"−"}
+  details p{margin-top:10px;color:var(--muted)}
+  footer{padding:40px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+  footer a{color:var(--muted);margin-left:16px}
+  .sticky{white-space:nowrap;font-size:18px;padding:16px 30px;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  @media(min-width:800px){.sticky{display:none}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">[שם המותג]</div>
+      <div class="pill">גישה מיידית אחרי התשלום</div>
+    </div>
+    <div class="pill" style="margin-bottom:18px">עורך AI + 3 שיעורי וידאו</div>
+    <h1>מעלים סרטון.<br><span class="accent">מקבלים ריל.</span></h1>
+    <p class="sub muted">תגדירו לעצמכם עורך AI אישי שעורך לכם רילס בעברית, בסגנון שלכם, בלי לגעת בתוכנת עריכה.</p>
+    <a class="btn" href="#offer">אני רוצה את העורך ב-[מחיר] ₪</a>
+
+    <div class="ba">
+      <div><div class="ph vert">[סרטון גולמי לפני]</div><div class="stat muted">לפני</div></div>
+      <div class="arrow">עורך AI<b>[2:48 ← 0:47]</b></div>
+      <div><div class="ph vert">[הריל המוכן]</div><div class="stat"><span class="accent">[XX אלף]</span> צפיות</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IT DOES -->
+<section>
+  <div class="wrap">
+    <h2>עריכה כבר לא<br>סיבה לא לצלם</h2>
+    <div class="grid g2">
+      <div class="card feat"><div class="n">01</div><h3>חותך את כל המיותר</h3><p class="muted">השהיות, חזרות, טייקים כפולים ו"אממ". נשאר רק מה שצריך.</p></div>
+      <div class="card feat"><div class="n">02</div><h3>מוסיף ויז'ואלים לפי התוכן</h3><p class="muted">תמונות, אנימציות וקטעי וידאו שמתאימים בדיוק למה שאתם אומרים.</p></div>
+      <div class="card feat"><div class="n">03</div><h3>כתוביות בעברית, מוזיקה וסאונד</h3><p class="muted">כתוביות מימין לשמאל שנראות טוב, ומוזיקה שמתאימה לאווירה של הסרטון.</p></div>
+      <div class="card feat"><div class="n">04</div><h3>אפקטים שעושים אתכם מזוהים</h3><p class="muted">סגנון קבוע שגורם לאנשים לזהות אתכם בפיד עוד לפני שהם רואים את השם.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT DEMO -->
+<section>
+  <div class="wrap" style="text-align:center">
+    <h2>מדברים איתו<br>כמו עם עורך אמיתי</h2>
+    <div class="chat card" style="text-align:right">
+      <div class="msg bot">תעלו סרטון ותגידו לי מה לעשות</div>
+      <div class="msg me"><div class="file">📎 סרטון_1.mov</div>תערוך לי ריל, קצר וקצבי</div>
+      <div class="msg bot">חתכתי 2 דקות מיותרות, הוספתי כתוביות ומוזיקה. מוכן לפרסום ✅</div>
+    </div>
+    <p class="muted" style="margin-top:20px">וכל זה בלי פרימייר, בלי קאפקאט, בלי לשבת שעות.</p>
+  </div>
+</section>
+
+<!-- EFFECTS -->
+<section>
+  <div class="wrap">
+    <h2>תראו מה<br>הוא יודע לעשות</h2>
+    <div class="grid g3">
+      <div class="fx"><div class="ph vert">[אפקט 1]</div><h4>[שם האפקט]</h4><p class="muted">[תיאור קצר]</p></div>
+      <div class="fx"><div class="ph vert">[אפקט 2]</div><h4>[שם האפקט]</h4><p class="muted">[תיאור קצר]</p></div>
+      <div class="fx"><div class="ph vert">[אפקט 3]</div><h4>[שם האפקט]</h4><p class="muted">[תיאור קצר]</p></div>
+      <div class="fx"><div class="ph vert">[אפקט 4]</div><h4>[שם האפקט]</h4><p class="muted">[תיאור קצר]</p></div>
+      <div class="fx"><div class="ph vert">[אפקט 5]</div><h4>[שם האפקט]</h4><p class="muted">[תיאור קצר]</p></div>
+      <div class="fx"><div class="ph vert">[אפקט 6]</div><h4>[שם האפקט]</h4><p class="muted">[תיאור קצר]</p></div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <p style="font-size:22px;font-weight:700;margin-bottom:18px"><span class="accent">[X] אפקטים</span> שעובדים גם לתוכן וגם לסרטוני מכירה</p>
+      <a class="btn" href="#offer">אני רוצה את העורך</a>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section>
+  <div class="wrap">
+    <h2>בקצב שלכם,<br>ב-4 צעדים</h2>
+    <div class="grid g2">
+      <div class="card step"><b>צעד 1</b>מתקינים את העורך ב-15 דקות לפי מדריך מצולם. נתקעתם? אנחנו כאן.</div>
+      <div class="card step"><b>צעד 2</b>רואים על דוגמה חיה איך נותנים לו הוראות.</div>
+      <div class="card step"><b>צעד 3</b>מעלים סרטון שלכם ומקבלים ריל מוכן.</div>
+      <div class="card step"><b>צעד 4</b>לומדים מהטעויות הנפוצות וחוסכים לעצמכם זמן.</div>
+    </div>
+    <div class="ph" style="aspect-ratio:16/9;margin-top:20px">[סרטון טעימה: שיעור 1, איך שולטים בעורך]</div>
+  </div>
+</section>
+
+<!-- STUDENT REELS -->
+<section>
+  <div class="wrap">
+    <h2>רילס של משתתפים</h2>
+    <div class="reels">
+      <div class="reel"><div class="ph vert">[ריל של משתתף]</div><div class="who">[שם] · @[יוזר]</div><div class="quote">"[ציטוט אמיתי]"</div></div>
+      <div class="reel"><div class="ph vert">[ריל של משתתף]</div><div class="who">[שם] · @[יוזר]</div><div class="quote">"[ציטוט אמיתי]"</div></div>
+      <div class="reel"><div class="ph vert">[ריל של משתתף]</div><div class="who">[שם] · @[יוזר]</div><div class="quote">"[ציטוט אמיתי]"</div></div>
+      <div class="reel"><div class="ph vert">[ריל של משתתף]</div><div class="who">[שם] · @[יוזר]</div><div class="quote">"[ציטוט אמיתי]"</div></div>
+      <div class="reel"><div class="ph vert" style="border-color:var(--accent);color:var(--accent);font-weight:900;font-size:20px">הריל הבא<br>שלכם</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="offer">
+  <div class="wrap">
+    <div class="card offer">
+      <h2 style="margin-bottom:10px">העורך האישי שלכם</h2>
+      <p class="muted">בונים לו סגנון לפי הרילס שאתם הכי אוהבים</p>
+      <div class="chips">
+        <div class="chip">[X] אפקטים<span>מוכנים לשימוש</span></div>
+        <div class="chip">פונטים בעברית<span>שנראים טוב בריל</span></div>
+        <div class="chip">מוזיקה<span>לפי מצב רוח</span></div>
+        <div class="chip">סאונדים<span>אפקטים קוליים</span></div>
+      </div>
+      <ul>
+        <li>העורך נשאר אצלכם לתמיד</li>
+        <li>3 שיעורי וידאו, גישה ל-[X] חודשים</li>
+        <li>מדריך התקנה צעד אחר צעד</li>
+        <li>סיכום PDF</li>
+        <li>ליווי בוואטסאפ [X] ימים אחרי הרכישה</li>
+      </ul>
+      <div class="price">[מחיר] ₪</div>
+      <a class="btn" href="[לינק לדף תשלום]">אני רוצה את העורך ב-[מחיר] ₪</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="ph" style="aspect-ratio:4/5">[תמונה שלך]</div>
+    <div>
+      <div class="pill">מי מעביר</div>
+      <h2 style="margin-top:14px">[השם שלך]</h2>
+      <p class="muted" style="font-size:18px">[מי אתה, כמה שנים אתה עורך, כמה עוקבים/צפיות, עם מי עבדת]</p>
+      <p style="font-size:20px;margin-top:22px;font-weight:500">"[ציטוט אישי שלך על איך ה-AI שינה לך את העבודה]"</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <h2>שאלות נפוצות</h2>
+    <details><summary>אני לא טכני, אני אסתדר?</summary><p>כן. יש מדריך מצולם צעד אחר צעד לכל ההתקנה, ואם נתקעים, אנחנו זמינים בוואטסאפ.</p></details>
+    <details><summary>מה צריך בשביל להתחיל?</summary><p>מחשב Mac או Windows, ומנוי AI בעלות של כ-20$ לחודש (Claude או ChatGPT). נסביר בדיוק איך לפתוח אותו.</p></details>
+    <details><summary>זה עובד על עברית?</summary><p>כן, וזה כל העניין. העורך מותאם לעברית: כתוביות מימין לשמאל, פונטים בעברית ותמלול של עברית מדוברת.</p></details>
+    <details><summary>זה מתאים לכל סוג של סרטון?</summary><p>העורך מכוון לסרטוני דיבור מול מצלמה, הפורמט הכי חזק למכירת שירותים ומוצרים.</p></details>
+    <details><summary>אף פעם לא עבדתי עם AI, זה בשבילי?</summary><p>כן. המאסטר קלאס בנוי גם למי שמעולם לא פתח צ'אט עם בינה מלאכותית.</p></details>
+    <details><summary>לכמה זמן הגישה?</summary><p>לשיעורים: [X] חודשים. העורך עצמו נשאר אצלכם לתמיד.</p></details>
+    <details><summary>אפשר לבטל?</summary><p>[מדיניות ביטול לפי חוק הגנת הצרכן]</p></details>
+    <div style="text-align:center;margin-top:40px"><a class="btn" href="#offer">אני רוצה את העורך ב-[מחיר] ₪</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>[שם העסק] · [עוסק מורשה / ח.פ.]</p>
+    <p style="margin-top:10px"><a href="#">תקנון</a><a href="#">מדיניות פרטיות</a><a href="#">מדיניות ביטולים</a></p>
+  </div>
+</footer>
+
+<a class="btn sticky" href="#offer">אני רוצה את העורך</a>
+</body>
+</html>
